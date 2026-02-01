@@ -5,3 +5,7 @@
 ## 2024-05-24 - Pandas Apply Performance
 **Learning:** `DataFrame.apply(axis=1)` incurs significant overhead by creating a Series object for each row. For string manipulation tasks, using a list comprehension with `zip(df[col1], df[col2])` was measured to be ~6.6x faster.
 **Action:** Replace `apply(axis=1)` with list comprehensions for simple row-wise transformations.
+
+## 2024-05-25 - HuggingFace Map Multiprocessing
+**Learning:** For CPU-bound operations in Hugging Face `datasets` (like tokenization), default single-process execution is a bottleneck. Using `num_proc=os.cpu_count()` effectively parallelizes the work, yielding significant speedups even on moderate datasets.
+**Action:** Always enable `num_proc=os.cpu_count()` when using `dataset.map` for tokenization or heavy preprocessing, ensuring necessary imports (like `os` or `tokenizer` definition) are available to the workers.
