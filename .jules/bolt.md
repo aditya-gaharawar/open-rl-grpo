@@ -5,3 +5,7 @@
 ## 2024-05-24 - Pandas Apply Performance
 **Learning:** `DataFrame.apply(axis=1)` incurs significant overhead by creating a Series object for each row. For string manipulation tasks, using a list comprehension with `zip(df[col1], df[col2])` was measured to be ~6.6x faster.
 **Action:** Replace `apply(axis=1)` with list comprehensions for simple row-wise transformations.
+
+## 2024-05-24 - [Optimizing Tokenization Pipelines]
+**Learning:** Redundant Jinja2 template rendering in tokenization pipelines is a common bottleneck. In `transformers`, `apply_chat_template(tokenize=True)` renders and tokenizes, while `apply_chat_template(tokenize=False)` only renders. Using both sequentially on the same data doubles the rendering cost.
+**Action:** Consolidate operations: Render text once (`tokenize=False`), then tokenize that text directly. This saves ~50% of the rendering overhead in data preparation steps.
