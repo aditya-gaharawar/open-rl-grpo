@@ -5,3 +5,7 @@
 ## 2024-05-24 - Pandas Apply Performance
 **Learning:** `DataFrame.apply(axis=1)` incurs significant overhead by creating a Series object for each row. For string manipulation tasks, using a list comprehension with `zip(df[col1], df[col2])` was measured to be ~6.6x faster.
 **Action:** Replace `apply(axis=1)` with list comprehensions for simple row-wise transformations.
+
+## 2024-05-25 - Hugging Face Dataset Optimization
+**Learning:** When using `tokenizer.apply_chat_template` on batches, it may return a `BatchEncoding` object instead of a list of lists, causing unexpected behavior in downstream logic. Additionally, intermediate columns in `dataset.map` can consume significant memory.
+**Action:** Explicitly set `return_dict=False` when expecting list output from tokenizers. always use `remove_columns=dataset.column_names` when creating derived features (like length) to save memory, and use `num_proc=os.cpu_count()` for CPU-bound map operations.
