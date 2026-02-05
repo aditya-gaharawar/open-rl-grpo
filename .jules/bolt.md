@@ -5,3 +5,7 @@
 ## 2024-05-24 - Pandas Apply Performance
 **Learning:** `DataFrame.apply(axis=1)` incurs significant overhead by creating a Series object for each row. For string manipulation tasks, using a list comprehension with `zip(df[col1], df[col2])` was measured to be ~6.6x faster.
 **Action:** Replace `apply(axis=1)` with list comprehensions for simple row-wise transformations.
+
+## 2024-05-25 - Hugging Face Dataset Map Optimization
+**Learning:** Tokenization in `dataset.map` is CPU-bound. Using `num_proc=os.cpu_count()` provides significant speedup (e.g., ~2x). Also, `remove_columns=dataset.column_names` avoids carrying over unnecessary data when creating intermediate datasets, saving memory and IO.
+**Action:** Always verify if `dataset.map` operations can be parallelized with `num_proc` and if intermediate columns can be dropped.
