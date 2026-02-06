@@ -5,3 +5,7 @@
 ## 2024-05-24 - Pandas Apply Performance
 **Learning:** `DataFrame.apply(axis=1)` incurs significant overhead by creating a Series object for each row. For string manipulation tasks, using a list comprehension with `zip(df[col1], df[col2])` was measured to be ~6.6x faster.
 **Action:** Replace `apply(axis=1)` with list comprehensions for simple row-wise transformations.
+
+## 2024-05-27 - Double Template Rendering
+**Learning:** In Hugging Face transformers, `tokenizer.apply_chat_template` is expensive due to Jinja2 overhead. If you need both the token length and the text, generate the text first with `tokenize=False`, then tokenize the text to get lengths. Avoid calling `apply_chat_template` twice.
+**Action:** When filtering datasets by token length, generate the formatted text column first, then tokenize that column.
